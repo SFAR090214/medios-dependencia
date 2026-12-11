@@ -15,3 +15,10 @@ Fichero maestro de **«Dependencia en medios»** (bloque IX · Difusión) del da
 
 ## Prensa en papel (`prensa/`)
 Fotos de páginas y portadas de prensa impresa sin versión web localizable (El Día, La Provincia, etc.). Nombre: `AAAA-MM-DD_Medio_pNN.jpg` o `_portada.jpg`. Las filas de `medios.csv` de esas piezas enlazan a la foto por `https://raw.githubusercontent.com/SFAR090214/medios-dependencia/main/prensa/<fichero>`.
+
+## Cuantías por CCAA del IMSERSO (`imserso_cuantias_CCAA.csv`)
+Serie mensual de la **cuantía media de las prestaciones económicas** por comunidad autónoma, tipo de prestación y grado, con la media nacional, extraída de las hojas `8Cuantía…_CCAA` del informe mensual del IMSERSO (`estsisaad_AAAAMMDD.xlsx`, imserso.es › Estadísticas › SAAD › Estadísticas mensual). Desde ene-2023 (falta mar-2023: el IMSERSO no lo publica en xlsx).
+
+- Columnas: `mes` (`AAAA-MM`), `tipo_prestacion`, `ambito` (CCAA o `Total Nacional`), `grado`, `cuantia_media_eur`, `coef_variacion`. Celda vacía = sin beneficiarios de esa prestación («-» en el IMSERSO).
+- Ceuta y Melilla figuran juntas hasta abr-2026 y por separado desde may-2026, como en la fuente.
+- La lee en vivo el bloque VIII del dashboard. Para añadir un mes: extraer las 7 hojas del nuevo `estsisaad` y añadir sus filas al final.
