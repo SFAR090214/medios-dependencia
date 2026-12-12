@@ -22,3 +22,7 @@ Serie mensual de la **cuantía media de las prestaciones económicas** por comun
 - Columnas: `mes` (`AAAA-MM`), `tipo_prestacion`, `ambito` (CCAA o `Total Nacional`), `grado`, `cuantia_media_eur`, `coef_variacion`. Celda vacía = sin beneficiarios de esa prestación («-» en el IMSERSO).
 - Ceuta y Melilla figuran juntas hasta abr-2026 y por separado desde may-2026, como en la fuente.
 - La lee en vivo el bloque VIII del dashboard. Para añadir un mes: extraer las 7 hojas del nuevo `estsisaad` y añadir sus filas al final.
+
+## imserso_indicadores_CCAA.csv
+
+Indicadores comparables por comunidad y ciudad autónoma calculados a partir del informe mensual del IMSERSO (`estsisaad_AAAAMMDD.xlsx`, enero de 2023 a noviembre de 2026, falta marzo de 2023). Columnas: `mes;indicador;categoria;ambito;valor`. Lo lee el bloque VIII del dashboard (v5.4). Indicadores: `sol_pob`, `sol_ppd` (solicitudes sobre población y población potencialmente dependiente, %), `resol_sol` y `grado_dist` (resoluciones de grado, %), `pia_pob`, `pia_ppd`, `efectiva`, `prest_tipo` (%), `ratio_prest` (prestaciones por persona con PIA), `intensidad` (horas al mes de ayuda a domicilio por grado), `tiempo` (días, media de 12 meses) y `pendientes` (personas pendientes 6 meses o más sin motivo de exclusión, por 1.000 solicitudes). Se genera con `work/imserso/extrae_hojas.py` e `indicadores_ccaa.py` de la carpeta de la tarea 38.
